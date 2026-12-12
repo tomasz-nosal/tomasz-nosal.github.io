@@ -7,10 +7,10 @@ Można też otworzyć `wslupku/index.html` bezpośrednio w przeglądarce.
 Wybierz działanie i poziom, wpisz wynik klawiaturą ekranową lub komputerową,
 a następnie naciśnij „Sprawdź”. Cyfry wpisuj od prawej strony: najpierw
 jedności, potem dziesiątki itd. Po wpisaniu cyfry podświetlenie całej kolumny
-przesuwa się w lewo. Dotknięcie kratki wyniku wybiera kolumnę do poprawienia;
+przesuwa się w lewo. Dotknięcie kratki wybiera wiersz i kolumnę do poprawienia;
 strzałki na klawiaturze też zmieniają kolumnę, gdy kratka ma fokus.
-Backspace usuwa ostatnio wpisaną cyfrę i wraca do jej kolumny,
-Delete czyści wynik i wraca do jedności.
+Backspace usuwa ostatnio wpisaną cyfrę w wybranym wierszu i wraca do jej
+kolumny, Delete lub „C” czyści wybrany wiersz i wraca do jedności.
 „Pokaż wynik” odsłania odpowiedź, a „Nowy przykład” losuje inne zadanie.
 Zmiana działania lub poziomu także losuje nowe zadanie. Nie ma limitu czasu.
 Tabela ma osobne kratki na cyfry i podpisane kolumny wartości pozycyjnych.
@@ -23,8 +23,12 @@ napisz nad nią `2`, a nad `0` zapisz `10`.
 Notatki pozostają przy sprawdzaniu i poprawianiu odpowiedzi oraz obrocie
 tabletu; nowe zadanie je usuwa.
 To swobodny zapis jak na kartce: aplikacja nie rozpoznaje pisma ani nie
-ocenia pożyczania, sprawdza tylko wynik końcowy. Iloczyny częściowe można
-nadal zapisywać na kartce.
+ocenia pożyczania, sprawdza tylko wynik końcowy. Przy mnożeniu przez liczbę
+dwucyfrową dwa dodatkowe wiersze służą do wpisania iloczynów częściowych:
+najpierw przez cyfrę jedności, potem przez cyfrę dziesiątek, z przesunięciem
+drugiego iloczynu o jedno miejsce w lewo. Wybierz kratkę w odpowiednim
+wierszu i wpisz cyfry, a następnie dodaj iloczyny i wpisz wynik końcowy.
+Iloczyny częściowe nie są sprawdzane.
 
 | Poziom | Dodawanie | Odejmowanie | Mnożenie |
 | --- | --- | --- | --- |

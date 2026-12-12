@@ -50,6 +50,8 @@
               <tbody>
                 <tr id="first"></tr>
                 <tr id="second" class="operand"></tr>
+                <tr id="partial-units" class="partial-row answer-row" hidden></tr>
+                <tr id="partial-tens" class="partial-row answer-row" hidden></tr>
                 <tr id="answer" class="answer-row"></tr>
               </tbody>
             </table>
@@ -61,7 +63,7 @@
           </div>
         </div>
         <div class="controls">
-          <p id="hint">Wpisuj cyfry od prawej. Dotknij kratki wyniku, aby ją poprawić.</p>
+          <p id="hint">Wpisuj cyfry od prawej. Dotknij kratki, aby ją wybrać.</p>
           <div class="keypad" aria-label="Klawiatura cyfr">
             <button type="button" data-digit="1">1</button>
             <button type="button" data-digit="2">2</button>
@@ -72,7 +74,7 @@
             <button type="button" data-digit="7">7</button>
             <button type="button" data-digit="8">8</button>
             <button type="button" data-digit="9">9</button>
-            <button type="button" id="clear" aria-label="Wyczyść wynik">C</button>
+            <button type="button" id="clear" aria-label="Wyczyść wybrany wiersz">C</button>
             <button type="button" data-digit="0">0</button>
             <button type="button" id="erase" aria-label="Usuń ostatnią cyfrę">⌫</button>
           </div>
