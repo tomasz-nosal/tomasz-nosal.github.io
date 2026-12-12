@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0f1115">
     <meta name="color-scheme" content="dark">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Gry i ćwiczenia">
+    <script defer src="/pwa.js"></script>
     <meta name="description" content="Gry i ćwiczenia dla dzieci: matematyka, wąż, tetris, flagi świata i angielski alfabet.">
     <title>Gry i ćwiczenia</title>
     <style>
@@ -15,6 +21,12 @@
       .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
       h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px; }
       .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 32px; max-width: 560px; }
+      .app-tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+      .app-tools button { padding: 12px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+      .app-tools button:hover { border-color: var(--accent); }
+      .app-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .app-tools [hidden] { display: none; }
+      .app-hint { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 0 0 32px; }
       section + section { margin-top: 40px; }
       h2 { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
@@ -36,6 +48,12 @@
       <p class="eyebrow">tomasz-nosal.github.io</p>
       <h1>Gry i ćwiczenia</h1>
       <p class="lead">Ucz się przez zabawę: matematyka, gry z liczeniem, flagi świata i angielski alfabet. Działa na tablecie, telefonie i komputerze.</p>
+      <div class="app-tools">
+        <button id="install-app" type="button" hidden>Zainstaluj aplikację</button>
+        <button id="fullscreen-app" type="button" hidden>Pełny ekran</button>
+      </div>
+      <p id="app-hint" class="app-hint">Dodaj stronę do ekranu głównego, aby otwierać ją jak aplikację. Na iPadzie i iPhonie: Safari → Udostępnij → Do ekranu początkowego. Na Androidzie: menu przeglądarki → Zainstaluj aplikację / Dodaj do ekranu głównego.</p>
+      <p id="app-status" class="app-hint" role="status" hidden></p>
 
       <section aria-labelledby="sec-math">
         <h2 id="sec-math">Matematyka</h2>
