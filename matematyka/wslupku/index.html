@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f1115">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Ćwicz dodawanie, odejmowanie i mnożenie w słupku. Losowe zadania, trzy poziomy i duże cyfry na tablet.">
+    <title>Działania w słupku · Matematyka</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="engine.js"></script>
+    <script defer src="ink.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../">← Matematyka</a>
+      <h1>Działania w słupku</h1>
+    </header>
+    <main>
+      <div class="settings">
+        <label>Działanie
+          <select id="operation">
+            <option value="add">Dodawanie +</option>
+            <option value="subtract">Odejmowanie −</option>
+            <option value="multiply">Mnożenie ×</option>
+          </select>
+        </label>
+        <label>Poziom
+          <select id="level">
+            <option value="easy">Łatwy</option>
+            <option value="medium">Średni</option>
+            <option value="hard">Trudny</option>
+          </select>
+        </label>
+        <p id="level-description"></p>
+      </div>
+      <section class="exercise" aria-label="Zadanie">
+        <div class="board">
+          <p id="problem-caption" class="problem-caption"></p>
+          <div class="table-space">
+            <table id="problem" class="column-table" aria-labelledby="problem-caption">
+              <thead id="column-headings"></thead>
+              <tbody>
+                <tr id="first"></tr>
+                <tr id="second" class="operand"></tr>
+                <tr id="answer" class="answer-row"></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="notes-hint">Skreśl cyfrę rysikiem i napisz nową nad nią.</p>
+          <div class="board-footer">
+            <p id="active-column" role="status" aria-live="polite"></p>
+            <button type="button" id="clear-notes">Wyczyść notatki</button>
+          </div>
+        </div>
+        <div class="controls">
+          <p id="hint">Wpisuj cyfry od prawej. Dotknij kratki wyniku, aby ją poprawić.</p>
+          <div class="keypad" aria-label="Klawiatura cyfr">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" id="clear" aria-label="Wyczyść wynik">C</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" id="erase" aria-label="Usuń ostatnią cyfrę">⌫</button>
+          </div>
+          <button type="button" id="check" class="primary">Sprawdź</button>
+          <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="actions">
+            <button type="button" id="reveal">Pokaż wynik</button>
+            <button type="button" id="next">Nowy przykład →</button>
+          </div>
+        </div>
+      </section>
+      <noscript>Włącz JavaScript w przeglądarce, aby losować przykłady i sprawdzać wyniki.</noscript>
+    </main>
+  </body>
+</html>

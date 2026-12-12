@@ -1,308 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wydarzenia klasy 2D</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f1115">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Gry i ćwiczenia dla dzieci: matematyka, wąż, tetris, flagi świata i angielski alfabet.">
+    <title>Gry i ćwiczenia</title>
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        background: #f0f8ff;
-        margin: 0;
-        padding: 0;
-      }
-      h1 {
-        background: #2c2a5d;
-        color: white;
-        padding: 15px;
-        margin: 0;
-      }
-      .calendar {
-        width: 90%;
-        margin: 20px auto;
-        background: white;
-        padding: 20px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        border-radius: 8px;
-      }
-      .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-      }
-      .header button {
-        background: #4c49a3;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        cursor: pointer;
-        font-size: 16px;
-        border-radius: 5px;
-      }
-      .header button:hover {
-        background: #272572;
-      }
-      .days,
-      .dates {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 5px;
-      }
-      .day,
-      .date {
-        padding: 10px;
-        border: 1px solid #ddd;
-        text-align: center;
-        min-height: 80px;
-        font-size: 14px;
-        border-radius: 5px;
-      }
-      .day {
-        font-weight: bold;
-        background: #1d1842;
-        color: white;
-      }
-      .date {
-        background: #f9f9f9;
-        position: relative;
-      }
-      .weekend {
-        background: #fda1a2;
-      }
-      .event {
-        margin-top: 3px;
-        padding: 5px;
-        font-size: 12px;
-        cursor: pointer;
-        border-radius: 3px;
-        font-weight: bold;
-        display: block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .event-info {
-        background-color: #ffcc00;
-      }
-      .event-important {
-        background-color: #ef3b33;
-        color: white;
-      }
-      .tooltip {
-        display: none;
-        position: absolute;
-        left: 50%;
-        bottom: 110%;
-        transform: translateX(-50%);
-        background: #333;
-        color: #fff;
-        padding: 5px;
-        font-size: 12px;
-        border-radius: 5px;
-        white-space: nowrap;
-      }
-      .event:hover + .tooltip {
-        display: block;
-      }
-      .today {
-        background: #ffc72c;
-        animation: pulse 1.5s infinite alternate;
-        border: 2px solid #ff9800;
-        font-weight: bold;
-      }
-      @keyframes pulse {
-        from {
-          box-shadow: 0 0 5px #ff9800;
-        }
-        to {
-          box-shadow: 0 0 20px #ff5722;
-        }
-      }
-      @media (max-width: 600px) {
-        .calendar {
-          padding: 10px;
-        }
-
-        .days,
-        .dates {
-          display: none; /* Ukrywa klasyczny widok kalendarza */
-        }
-
-        .event-list {
-          display: block;
-          text-align: left;
-          background: white;
-          padding: 10px;
-          border-radius: 5px;
-          box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .event-item {
-          padding: 10px;
-          border-bottom: 1px solid #ddd;
-          font-size: 16px;
-          position: relative;
-        }
-
-        .event-item:last-child {
-          border-bottom: none;
-        }
-
-        .event-date {
-          font-weight: bold;
-          color: #2c2a5d;
-        }
-
-        .event-title {
-          margin-left: 10px;
-        }
-
-        .event-details {
-          margin-top: 10px;
-          padding: 10px;
-        }
-      }
+      :root { --bg: #0f1115; --surface: #171a21; --border: #2c313c; --text: #e8ebf1; --muted: #8d96a7; --accent: #fbbf24; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+      main { max-width: 1160px; margin: 0 auto; padding: clamp(32px, 8vh, 80px) 24px 48px; }
+      .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
+      h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px; }
+      .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 32px; max-width: 560px; }
+      section + section { margin-top: 40px; }
+      h2 { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+      .tile { --c: var(--accent); display: flex; flex-direction: column; height: 100%; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: inherit; text-decoration: none; overflow: hidden; transition: border-color .15s, transform .15s; }
+      .tile:hover { border-color: var(--c); transform: translateY(-3px); }
+      .tile:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+      .art { display: grid; place-items: center; aspect-ratio: 16 / 9; background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%), #1c2029; border-bottom: 1px solid var(--border); }
+      .art svg { width: 62%; height: auto; transition: transform .2s; }
+      .tile:hover .art svg { transform: scale(1.06); }
+      .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .body h3 { font-size: 1.1rem; font-weight: 650; margin: 0; }
+      .body p { color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 0; }
+      .tag { align-self: flex-start; margin-top: auto; padding-top: 8px; color: var(--c); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+      @media (prefers-reduced-motion: reduce) { .tile, .art svg { transition: none; } .tile:hover, .tile:hover .art svg { transform: none; } }
     </style>
   </head>
   <body>
-    <h1>Wydarzenia klasy 2D 📅</h1>
+    <main>
+      <p class="eyebrow">tomasz-nosal.github.io</p>
+      <h1>Gry i ćwiczenia</h1>
+      <p class="lead">Ucz się przez zabawę: matematyka, gry z liczeniem, flagi świata i angielski alfabet. Działa na tablecie, telefonie i komputerze.</p>
 
-    <div class="calendar">
-      <div class="header">
-        <button onclick="changeMonth(-1)"><<</button>
-        <h2 id="monthYear"></h2>
-        <button onclick="changeMonth(1)">>></button>
-      </div>
-      <div class="days">
-        <div class="day">Pon</div>
-        <div class="day">Wt</div>
-        <div class="day">Śr</div>
-        <div class="day">Czw</div>
-        <div class="day">Pt</div>
-        <div class="day weekend">Sob</div>
-        <div class="day weekend">Ndz</div>
-      </div>
-      <div class="dates" id="dates"></div>
-    </div>
-    <div id="eventList" class="event-list"></div>
+      <section aria-labelledby="sec-math">
+        <h2 id="sec-math">Matematyka</h2>
+        <ul class="grid">
+          <li><a class="tile" href="matematyka/wslupku/" style="--c:#fbbf24">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><g fill="none" stroke="#3a404d" stroke-width="1.5"><rect x="40" y="6" width="80" height="78" rx="4"/><path d="M80 6v78M40 32h80M40 58h80"/></g><rect x="80" y="6" width="40" height="78" fill="#fbbf24" opacity=".18"/><path d="M34 58h92" stroke="#e8ebf1" stroke-width="3"/><g font-family="ui-monospace,monospace" font-size="22" text-anchor="middle" fill="#e8ebf1"><text x="60" y="27">4</text><text x="100" y="27" fill="#fbbf24">7</text><text x="60" y="53">3</text><text x="100" y="53" fill="#fbbf24">8</text><text x="60" y="79" fill="#7dd3fc">8</text><text x="100" y="79" fill="#7dd3fc">5</text><text x="26" y="53" font-size="20">+</text></g></svg></div>
+            <div class="body"><h3>Działania w słupku</h3><p>Dodawanie, odejmowanie i mnożenie. Trzy poziomy, notatki rysikiem.</p><span class="tag">Ćwiczenia</span></div>
+          </a></li>
+          <li><a class="tile" href="matematyka1/" style="--c:#f472b6">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M64 4l16 30 16-30" fill="none" stroke="#f472b6" stroke-width="8" stroke-linejoin="round"/><circle cx="80" cy="56" r="28" fill="#2a1f2a" stroke="#f472b6" stroke-width="4"/><path d="M80 38l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f472b6"/><g fill="#fbbf24"><circle cx="30" cy="30" r="3"/><circle cx="134" cy="22" r="2.5"/><circle cx="128" cy="70" r="3"/><circle cx="36" cy="74" r="2"/></g></svg></div>
+            <div class="body"><h3>Gimnastyka umysłu</h3><p>Wrześniowa powtórka: liczby i działania. Ćwiczenia, testy, odznaki i ranking.</p><span class="tag">Powtórka</span></div>
+          </a></li>
+        </ul>
+      </section>
 
-    <script>
-      let events = [];
-      let currentDate = new Date();
+      <section aria-labelledby="sec-games">
+        <h2 id="sec-games">Gry z liczeniem</h2>
+        <ul class="grid">
+          <li><a class="tile" href="supersnake/" style="--c:#4ade80">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M20 70h40V40h40V20h30" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="20" r="9" fill="#4ade80"/><circle cx="133" cy="17" r="2" fill="#0f1115"/><circle cx="140" cy="62" r="8" fill="#fb7185"/><path d="M140 54c1-4 4-6 7-6" stroke="#4ade80" stroke-width="2" fill="none"/><g fill="#fb7185"><path d="M24 14c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z"/><path d="M42 14c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z"/></g></svg></div>
+            <div class="body"><h3>Wąż matematyczny</h3><p>Złap rytm liczenia: cztery kategorie, serduszka i lokalne rekordy.</p><span class="tag">Gra</span></div>
+          </a></li>
+          <li><a class="tile" href="snake/" style="--c:#22d3ee">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><g stroke="#2c313c" stroke-width="1"><path d="M10 15h140M10 30h140M10 45h140M10 60h140M10 75h140M25 5v80M40 5v80M55 5v80M70 5v80M85 5v80M100 5v80M115 5v80M130 5v80"/></g><g fill="#22d3ee"><rect x="26" y="61" width="13" height="13" rx="3"/><rect x="41" y="61" width="13" height="13" rx="3"/><rect x="56" y="61" width="13" height="13" rx="3"/><rect x="56" y="46" width="13" height="13" rx="3"/><rect x="56" y="31" width="13" height="13" rx="3"/><rect x="71" y="31" width="13" height="13" rx="3"/></g><rect x="108" y="20" width="40" height="22" rx="6" fill="#fbbf24"/><text x="128" y="36" font-family="ui-monospace,monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#1a1405">7×8</text></svg></div>
+            <div class="body"><h3>Wąż z mnożeniem</h3><p>Klasyczny wąż z zadaniami z tabliczki mnożenia do 100.</p><span class="tag">Gra</span></div>
+          </a></li>
+          <li><a class="tile" href="tetris/" style="--c:#a78bfa">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><g stroke="#0f1115" stroke-width="2"><g fill="#a78bfa"><rect x="40" y="62" width="20" height="20" rx="3"/><rect x="60" y="62" width="20" height="20" rx="3"/><rect x="80" y="62" width="20" height="20" rx="3"/><rect x="60" y="42" width="20" height="20" rx="3"/></g><g fill="#fbbf24"><rect x="100" y="62" width="20" height="20" rx="3"/><rect x="100" y="42" width="20" height="20" rx="3"/><rect x="120" y="62" width="20" height="20" rx="3"/></g><g fill="#22d3ee"><rect x="20" y="62" width="20" height="20" rx="3"/><rect x="20" y="42" width="20" height="20" rx="3"/><rect x="20" y="22" width="20" height="20" rx="3"/></g><g fill="#fb7185"><rect x="80" y="6" width="20" height="20" rx="3"/><rect x="100" y="6" width="20" height="20" rx="3"/></g></g><text x="70" y="57" font-family="ui-monospace,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f1115">6×9</text></svg></div>
+            <div class="body"><h3>Tetris z mnożeniem</h3><p>Układaj klocki i odpowiadaj na pytania z tabliczki mnożenia.</p><span class="tag">Gra</span></div>
+          </a></li>
+        </ul>
+      </section>
 
-      async function loadEvents() {
-        try {
-          const response = await fetch(
-            "https://tomasz-nosal.github.io/events.json"
-          );
-          events = await response.json();
-          events.sort((a, b) => new Date(a.date) - new Date(b.date));
-          renderCalendar();
-        } catch (error) {
-          console.error("Błąd ładowania pliku JSON:", error);
-        }
-      }
-
-      function renderCalendar() {
-        const monthYear = document.getElementById("monthYear");
-        const datesDiv = document.getElementById("dates");
-        const eventListDiv = document.getElementById("eventList");
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-
-        monthYear.innerText = new Intl.DateTimeFormat("pl", {
-          month: "long",
-          year: "numeric",
-        }).format(currentDate);
-
-        datesDiv.innerHTML = "";
-        eventListDiv.innerHTML = "";
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const startDay = firstDay === 0 ? 6 : firstDay - 1;
-        if (window.innerWidth <= 600) {
-          // Jeśli ekran jest mały, pokazujemy listę wydarzeń
-          const monthEvents = events.filter((e) =>
-            e.date.startsWith(`${year}-${String(month + 1).padStart(2, "0")}`)
-          );
-
-          if (monthEvents.length === 0) {
-            eventListDiv.innerHTML = "<p>Brak wydarzeń w tym miesiącu.</p>";
-          } else {
-            monthEvents.forEach((event) => {
-              const eventDiv = document.createElement("div");
-              eventDiv.classList.add("event-item");
-              eventDiv.innerHTML = `<span class="event-date">${event.date}</span>: <span class="event-title">${event.title}</span>`;
-
-              const eventDivDetails = document.createElement("div");
-              eventDivDetails.innerText = event.details;
-              eventDivDetails.classList.add("event-details");
-              eventDivDetails.classList.add(`event-${event.type}`);
-              eventDiv.appendChild(eventDivDetails);
-
-              eventListDiv.appendChild(eventDiv);
-            });
-          }
-        } else {
-          for (let i = 0; i < startDay; i++) {
-            const emptyCell = document.createElement("div");
-            emptyCell.classList.add("date");
-            datesDiv.appendChild(emptyCell);
-          }
-
-          const today = new Date();
-          const todayStr = `${today.getFullYear()}-${String(
-            today.getMonth() + 1
-          ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-
-          for (let day = 1; day <= daysInMonth; day++) {
-            const dateCell = document.createElement("div");
-            dateCell.classList.add("date");
-            dateCell.innerText = day;
-
-            if ((startDay + day - 1) % 7 >= 5) {
-              dateCell.classList.add("weekend");
-            }
-
-            const eventDate = `${year}-${String(month + 1).padStart(
-              2,
-              "0"
-            )}-${String(day).padStart(2, "0")}`;
-            const dayEvents = events.filter((e) => e.date === eventDate);
-
-            if (eventDate === todayStr) {
-              dateCell.classList.add("today");
-            }
-
-            if (dayEvents.length > 0) {
-              dayEvents.forEach((event) => {
-                const eventDiv = document.createElement("div");
-                eventDiv.classList.add("event");
-                eventDiv.classList.add("event-" + event.type);
-                eventDiv.innerText = event.title;
-
-                const tooltip = document.createElement("div");
-                tooltip.classList.add("tooltip");
-                tooltip.innerText = event.details;
-
-                dateCell.appendChild(eventDiv);
-                dateCell.appendChild(tooltip);
-              });
-            }
-
-            datesDiv.appendChild(dateCell);
-          }
-        }
-      }
-
-      function changeMonth(step) {
-        currentDate.setMonth(currentDate.getMonth() + step);
-        renderCalendar();
-      }
-
-      loadEvents();
-    </script>
+      <section aria-labelledby="sec-world">
+        <h2 id="sec-world">Świat i języki</h2>
+        <ul class="grid">
+          <li><a class="tile" href="flagi/" style="--c:#60a5fa">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><g stroke="#8d96a7" stroke-width="2.5" stroke-linecap="round"><path d="M28 12v70M72 12v70M116 12v70"/></g><path d="M29 14h34v11H29z" fill="#e8ebf1"/><path d="M29 25h34v11H29z" fill="#ef4444"/><path d="M73 14h12v22H73z" fill="#2563eb"/><path d="M85 14h12v22H85z" fill="#e8ebf1"/><path d="M97 14h10v22H97z" fill="#ef4444"/><path d="M117 14h32v7.3h-32z" fill="#111"/><path d="M117 21.3h32v7.3h-32z" fill="#dc2626"/><path d="M117 28.6h32v7.4h-32z" fill="#fbbf24"/><text x="80" y="70" font-size="26" font-weight="700" text-anchor="middle" fill="#60a5fa">?</text></svg></div>
+            <div class="body"><h3>Flaga? Zgadnij!</h3><p>Ile flag świata rozpoznasz? Quiz z flagami państw.</p><span class="tag">Quiz</span></div>
+          </a></li>
+          <li><a class="tile" href="litery/" style="--c:#fb923c">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 160 90"><g font-family="system-ui,sans-serif" font-weight="800" font-size="30" text-anchor="middle"><rect x="14" y="24" width="40" height="44" rx="8" fill="#fb923c" transform="rotate(-8 34 46)"/><text x="34" y="57" fill="#1a1405" transform="rotate(-8 34 46)">A</text><rect x="60" y="20" width="40" height="44" rx="8" fill="#fbbf24"/><text x="80" y="53" fill="#1a1405">B</text><rect x="106" y="24" width="40" height="44" rx="8" fill="#4ade80" transform="rotate(8 126 46)"/><text x="126" y="57" fill="#0f1115" transform="rotate(8 126 46)">C</text></g></svg></div>
+            <div class="body"><h3>Letter Club</h3><p>Angielski alfabet: losowe litery i podpowiedzi wymowy po polsku.</p><span class="tag">Angielski</span></div>
+          </a></li>
+        </ul>
+      </section>
+    </main>
   </body>
 </html>
